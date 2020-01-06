@@ -8,7 +8,7 @@
   소스코드의 잘못된 문법 구문이나 오타, 잘못된 자료형 사용 등에 의해 컴파일 시점에 발생하는 에러  
   자바를 예로 들자면 .java 소스파일을 .class파일로 컴파일 하는 과정에서 발생
 
-1. 런타임 에러 
+1. 런타임 에러  
   컴파일이 제대로 된 이후 프로그램이 실행 중 발생하는 에러  
   자바를 예로 들면 데이터를 입력하지 않았는데 해당 값을 문자열 연산을 한다면 발생하는 NullPointerException   
 
@@ -34,7 +34,7 @@
 > Exception(check 예외)  
  try, catch 로 묶거나 throw를 사용하여 명시적인 예외처리를 강제   
  코드 상에서 충분히 수정이 가능하고 대처가 가능한 예외  
- 예외처리를 하지 않는다면 컴파일 에러 
+ 예외처리를 하지 않는다면 컴파일 에러, 롤백이 되지 않음 
  >> e.g) file input/output, DB 관련 코드 등   
 
 > RuntimeException(uncheck 예외)  
@@ -43,7 +43,7 @@ catch나 throws를 선언하지 않아도 컴파일 에러 X
 
 ### 1. 예외 복구
 ``` java
-int try = TRY_NUM;
+int try = 5;
 while(try-- > 0) {
     try {
         // 시도
@@ -64,6 +64,7 @@ public void doit() throws Exception {
     // ..
 }
 ```
+
 ``` java
 public void doit() throws Exception {
     try {
@@ -73,5 +74,11 @@ public void doit() throws Exception {
     }
 }
 ```
-
+### 3. 예외 전환 
+``` java
+catch(SQLException e) {
+   ...
+   throw DuplicateUserIdException();
+}
+```
 
