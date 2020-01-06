@@ -2,7 +2,7 @@
 
 ## 프로그램 오류(Error)
 
-프로그램이 어떤 상황에서 예기치 못한 상황이나 원인에 의해 오작동하거나 비정상적으로 종료되는 경우  
+프로그램이 예기치 못한 상황이나 원인에 의해 오작동하거나 비정상적으로 종료되는 경우  
 
 1. 컴파일 에러  
   소스코드의 잘못된 문법 구문이나 오타, 잘못된 자료형 사용 등에 의해 컴파일 시점에 발생하는 에러  
@@ -19,7 +19,7 @@
 
 ### 자바에서의 에러 
 자바에서는 오류를 클래스로 관리하며 분류에 따라 크게 에러(Error)와 예외(Exception)로 나뉨  
-예외는 또다시 그냥 예외(Exception, Checked)와 실행예외(Runtime Exception, Unchecked)로 나뉨  
+예외는 또다시 그냥 컴파일시 체크한다고 하여 Checked Exception과 Runtime Exception(Unchecked)로 나뉨  
 에러와 예외 모두 Serializable을 구현하는 Throwable을 상속 받음  
 
 ![Throwable](https://t1.daumcdn.net/cfile/tistory/99B3684D5A7C5E0235)
