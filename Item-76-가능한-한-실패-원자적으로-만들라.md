@@ -25,11 +25,11 @@ public Object pop() {
 3. 실패 가능성이 있는 코드를 전부 객체 상태를 바꾸는 코드 앞에 배치한다.
 >  ex) TreeMap에 기존 원소들과 비교 불가한 원소를 넣으려고 하면, 트리를 변경하기 전에 ClassCastException을 발생시킨다.
 ``` java
-        Map<Object, Integer> tm = new TreeMap<>();
-        tm.put("1", 1);
-        tm.put("2", 2);
-        tm.put("3", 3);
-        tm.put(4,4);
+     Map<Object, Integer> tm = new TreeMap<>();
+     tm.put("1", 1);
+     tm.put("2", 2);
+     tm.put("3", 3);
+     tm.put(4,4);
 ...
     private transient Entry<K,V> root;
     public V put(K key, V value) {
