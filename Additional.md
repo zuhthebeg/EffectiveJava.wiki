@@ -63,5 +63,3 @@ public class MyAdvice {
 > Java의 Exception Handling은 실패한 실험이라고 주장하는 내용입니다.   
 > Checked Exception방식은 일부 low level에서만 의미가 있다고 말합니다.
 
-### Bruce Eckel의 견해(Thinking in Java의 저자): Does Java need Checked Exceptions?
-> Error report 방식을 통일했다는 점에서는 의미가 있지만, 오히려 개발자들이 Exception을 그냥 삼키는 코드를 많이 짜게 하는 결과가 생겼다고 지적합니다.
