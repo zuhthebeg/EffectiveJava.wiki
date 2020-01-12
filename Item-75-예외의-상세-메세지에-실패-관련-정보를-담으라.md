@@ -28,3 +28,8 @@ public IndexOutOfBoundsException(int lowerBound, int upperBound, int index) {
 
 * checked exception인 경우 detail message에 등장한 정보들에 대해 접근자 메서드를 제공해야 한다. 
 > unchecked exception에 대해선 접근자 메서드를 제공하는 것이 그리 필요하진 않을 수 있지만, 갖춰두는 걸 권하기는 한다. (Item 70 참고)
+
+
+### Rob Walling의 Exception Handling에 관한 글 The Two Fundamental, No Frills, Square One Rules of Exception Handling
+> 1. 에러메시지에 도움이 되는 정보를 더할 수 없다면, Exception을 잡지마라,  
+> 2. Exception을 잡았으면 기록하라." 두가지 원칙을 제시하고 있습니다.
