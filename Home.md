@@ -50,6 +50,7 @@
 catch나 throws를 선언하지 않아도 컴파일 에러 X  
 
 ### 예외처리 방식
+![예외처리방식 ](http://www.nextree.co.kr/content/images/2016/09/exceptions3-1024x788-1.jpg)
 1. 예외 복구
 ``` java
 int try = 5;
