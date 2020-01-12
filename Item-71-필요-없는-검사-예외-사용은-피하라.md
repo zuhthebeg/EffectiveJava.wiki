@@ -21,20 +21,41 @@
 ```
 
 ### 사용하기 불편한 API (check Exception 남발) 
+``` java
+        // 검사 예외를 던지는 메서드 - 리펙터링 전
+        try {
+            obj.someAction(args);
+        } catch (IOException e) {
+            ...
+        }
+
+        Stream.of(new int[]{1, 2, 3, 4, 5}).forEach(SomeObject::someAction); // << Error : Unhandled Exception
+```
 * 단하나의 검사 예외만 던진다면, 이 부분때문에 사용자는 try문을 추가해야하고,
 * stream을 사용할 수 없음
 
-``` java
-   // 검사 예외를 던지는 메서드 - 리펙터링 전
-   try {
-       obj.someAction(args);
-   } catch (Exception e) {
-       ... 
-   }
-```
 
 ### check Exception 회피
 * 옵셔널을 반환(item 55)
 > 단점은 부가적인 정보를 담을 수 없음
 * 비 검사 예외(Runtime Exception) 2개로 쪼개어 예외 반환 여부를 boolean으로 반환
+
+``` java
+        // 상태 검사 메서드와 비검사 예외를 던지는 메서드 - 리펙터링 후 
+        if(obj.actionPermitted(args)) {
+            obj.someAction2(args);
+        } else {
+            //... 예외 상황 처리 
+        }
+```
 > 단점은 상태 검사 메서드와 동일(item 69), 동시성 문제와 중복 수행 문제로 성능상 손해 발생 가능 
+
+### 메서드가 항상 성공할것이고, 실패하면 스레드가 중단되어도 된다면
+``` java
+obj.action(args);
+```
+
+###결론 
+* 검사 예외는 꼭 필요한 곳에만 사용된다면 안정성이 높아지지만, 남용하면 쓰기 고통스러운 API가 된다.
+* API 호출자가 예외 상황에서 복구할 방법이 없으면 비검사 예외를 던지자.
+* 복구가 가능하고 호출자가 그 처리를 해야한다면, 옵셔널을 반환하고 예외의 부가정보가 필요할때만 검사예외를 사용하자. 
