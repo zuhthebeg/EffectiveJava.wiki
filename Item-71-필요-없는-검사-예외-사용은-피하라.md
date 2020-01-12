@@ -27,6 +27,10 @@
 
 ### 사용하기 불편한 API (check Exception 남발) 
 ``` java
+        static void someAction(String[] args) throws IOException {
+            throw new IOException();
+        }
+
         // 검사 예외를 던지는 메서드 - 리펙터링 전
         try {
             obj.someAction(args);
@@ -46,6 +50,11 @@
 * 비 검사 예외(Runtime Exception) 2개로 쪼개어 예외 반환 여부를 boolean으로 반환
 
 ``` java
+        static boolean actionPermitted(String[] args) {
+            if(args.length > 0) return true;
+            else return false;
+        }
+
         // 상태 검사 메서드와 비검사 예외를 던지는 메서드 - 리펙터링 후 
         if(obj.actionPermitted(args)) {
             obj.someAction2(args);
