@@ -51,15 +51,18 @@
             mm.climb();
         }
 ```
+> 상태 검사 메서드를 두는 것이 가독성과 API 오용 탐지가 쉽기 때문에 좋음
 
-### 상태검사 메서드를 제공하기 싫다면
+### 동기화 메커니즘 없이 병렬적으로 사용될 수 있는 객체거나, 외부적 요인으로 상태변화가 일어날 수 있는 객체라면
+* 상태 검사 메서드를 호출하고 상태 종속적 메서드를 호출하는 사이 시간에 상태가 변할 수 있기 때문에 
 ``` java
       
-        final List<Mountain> mountains = Arrays.stream(Mountain.values()).collect(Collectors.toList());
-        for(int i=0; i<6; i++) {
-            Optional<Mountain> m = getAsOptional(mountains, i);
-            m.ifPresent(Mountain::climb);
-        }
+     final List<Mountain> mountains = Arrays.stream(Mountain.values()).collect(Collectors.toList());
+     for(int i=0; i<6; i++) {
+         Optional<Mountain> m = getAsOptional(mountains, i);
+         m.ifPresent(Mountain::climb);
+     }
+
     // Optional 반환
     public static <T> Optional<T> getAsOptional(List<T> list, int index) {
         try {
@@ -69,18 +72,17 @@
         }
     }
 ```
-* optional이나 null같은 특이값(distinguished value)이 반환되도록 구현하는 방법도 있음
-* 외부적인 동기화 메커니즘 없이 병렬적으로 사용될 수 있는 객체거나, 외부적 요인으로 상태변화가 일어날 수 있는 객체라면 반드시 이 방식으로 구현해야 함. (상태 검사 메서드를 호출하고 상태 종속적 메서드를 호출하는 사이 시간에 상태가 변할 수 있기 때문)
+* 위와 같이 optional이나 null같은 특이값(distinguished value)이 반환되도록 구현하는 방법도 있음
 * 하지만 그외의 경우에는 상태검사 메서드를 두는 것이 가독성과 API 오용 탐지가 쉽기 때문에 좋음
 
 ### if문 대신 try를 사용한다?
 ``` java
    // null 체크 
-   if( arg[0] == null ) return false;
-   else return arg[0].someMethod();
+   if( obj == null ) return false;
+   else return obj.someMethod();
    // if대신 try
    try {
-      arg[0].someMethod();
+      obj.someMethod();
    } catch (NullPointException e) {
       return false;
    }
