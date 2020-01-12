@@ -52,7 +52,41 @@
        }
 }
 ```
+ > IllegalThreadStateException.java
+``` java
+/**
+ * Thrown to indicate that a thread is not in an appropriate state
+ * for the requested operation. See, for example, the
+ * <code>suspend</code> and <code>resume</code> methods in class
+ * <code>Thread</code>.
+ *
+ * @author  unascribed
+ * @see     java.lang.Thread#resume()
+ * @see     java.lang.Thread#suspend()
+ * @since   JDK1.0
+ */
+public class IllegalThreadStateException extends IllegalArgumentException {
+    private static final long serialVersionUID = -7626246362397460174L;
 
+    /**
+     * Constructs an <code>IllegalThreadStateException</code> with no
+     * detail message.
+     */
+    public IllegalThreadStateException() {
+        super();
+    }
+
+    /**
+     * Constructs an <code>IllegalThreadStateException</code> with the
+     * specified detail message.
+     *
+     * @param   s   the detail message.
+     */
+    public IllegalThreadStateException(String s) {
+        super(s);
+    }
+}
+```
 ### 예외 번역은 예외 전파를 무작정 하는것 보단 나은 방법이지만, 남용하면 곤란하다.
 * 가능하다면 하위계층에서 예외가 생기지 않도록 하는 게 제일 좋다. 
  > 하위 계층 메서드에 인자를 전달하기 전에 인자의 유효성을 미리 검사하는 것도 한 방법이다.
