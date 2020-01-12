@@ -1,3 +1,41 @@
+## Spring에서 @ControllerAdvice, @ExceptionHandler를 이용한 예외처리 분리
+> 여러 예외 처리들을 적용하다보면 코드가 엄청나게 복잡해진다.  
+> 이로인해 비즈니스 로직에 집중하기 어렵고, 비즈니스 로직과 관련된 코드보다 예외 처리를 위한 코드가 더 많아지는 경우도 생긴다.
+>> Spring에선 이런 문제를 조금이라도 개선하기 위해 @ExceptionHandler와 @ControllerAdvice를 사용한다. 
+
+### @ExceptionHandler
+> @ExceptionHandler같은 경우는 @Controller, @RestController가 적용된 Bean내에서 발생하는 예외를 잡아서 하나의 메서드에서 처리해주는 기능을 한다.
+``` java
+@RestController 
+public class MyRestController { 
+   ... 
+   ... 
+   @ExceptionHandler(NullPointerException.class) 
+   public Object nullex(Exception e) { 
+      System.err.println(e.getClass()); 
+      return "myService"; 
+   } 
+}
+
+```
+### @ControllerAdvice
+> @ExceptionHandler가 하나의 클래스에 대한 것이라면, @ControllerAdvice는 모든 @Controller   
+> 즉, 전역에서 발생할 수 있는 예외를 잡아 처리해주는 annotation이다.  
+>> @RestControllerAdvice는 @RestController에서 발생한 Exception만 캐치  
+>> @ControllerAdvice는 @Controller에서 발생한 Exception만 캐치  
+
+```java
+@RestControllerAdvice
+public class MyAdvice {
+    @ExceptionHandler(CustomException.class)
+    public String custom() {
+        return "hello custom";
+    }
+}
+```
+
+## 그외 checked Exception에 관련된 내용들 
+
 ### Jim Cushing Three Rules for Effective Exception Handling
 
 > Be specific, Throw Early, Catch Late의 3가지 원칙을 제시하고 있습니다.
