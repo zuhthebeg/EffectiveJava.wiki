@@ -26,4 +26,5 @@ public IndexOutOfBoundsException(int lowerBound, int upperBound, int index) {
 }
 ```
 
-* checked exception인 경우 detail message에 등장한 정보들에 대해 접근자 메서드를 제공해야 한다. unchecked exception에 대해선 접근자 메서드를 제공하는 것이 그리 필요하진 않을 수 있지만, 갖춰두는 걸 권하기는 한다. (Item 10 참고)
+* checked exception인 경우 detail message에 등장한 정보들에 대해 접근자 메서드를 제공해야 한다. 
+> unchecked exception에 대해선 접근자 메서드를 제공하는 것이 그리 필요하진 않을 수 있지만, 갖춰두는 걸 권하기는 한다. (Item 70 참고)
