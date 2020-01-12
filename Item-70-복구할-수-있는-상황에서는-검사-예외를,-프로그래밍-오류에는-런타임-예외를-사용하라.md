@@ -23,3 +23,10 @@
 * Error 클래스를 상속해 하위 클래스를 만들지 말라. (업계 규약)
 * Error는 AssertionError를 제외하고 throw문으로 직접 던지지 말라.
 * 비검사도 검사도 아닌 throwable은 정의하지 말자.
+
+
+### Gunjan Doshi의 Best Practices for Exception Handling
+
+> Client code가 할 일이 있을 때는 checked, 없을 때는 unchecked.  
+> progamming error에는 unchecked exception.   
+> 적절한 캡슐화. 비지니스 layer에서 SqlException을 던지지 말것.
