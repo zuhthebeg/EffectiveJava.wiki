@@ -1,6 +1,9 @@
 ### Jim Cushing Three Rules for Effective Exception Handling
 
 > Be specific, Throw Early, Catch Late의 3가지 원칙을 제시하고 있습니다.
+>>  Throw Early, Catch Late는 말 그대로 Throw는 빨리하고 catch를 빨리 하는 것이 효과적인 예외처리라고 합니다.   
+>> 만약 NullpointerException과 같은 unchecked Exception이 발생할 경우가 있다면 최대한 빨리 throw를 통해 어느 지점에서 발생했는지를 찾는 것이 좋고, 그렇지 않은 경우 checked exception이라면 callee에서는 최대한 수행을 하도록 하고 caller에서 예외처리를 이후에 해주는 것이 좋다는 뜻입니다.
+
 
 ### 13 Exceptional Exception Handling Techniques
 
