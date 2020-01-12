@@ -13,7 +13,7 @@ try {
 public void doit() throws Exception {
     try {
         // ..
-    } catch (Exception e) {
+    } catch (Exception e) { // 호출자에게 그대로 넘겨버림 
         throw e;
     }
 }
