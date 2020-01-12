@@ -31,6 +31,7 @@ public Object pop() {
         tm.put("3", 3);
         tm.put(4,4);
 ...
+    private transient Entry<K,V> root;
     public V put(K key, V value) {
         Entry<K,V> t = root;
         if (t == null) {
