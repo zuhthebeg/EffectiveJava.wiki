@@ -7,15 +7,20 @@
 * 극단적으로 Java언어에서 checked Exception 도입 자체가 실패라고 주장하는 사람도 많음 (Thinking in Java - Bruce Eckel)
 * Spring framework의 아버지 Rod Johnson도 Checked Exception이 쓰여야 할 때도 있지만 그 것이 과도하게 선호되어 온 것은 지적
 
+### Checked Exception은 프로그램의 질을 높일 순 있지만..
+* API를 제대로 사용해도 발생할 수 있는 예외이거나
+* 프로그래머가 의미있는 조치를 취할 수 있는 경우에만 
+
+### 잘못된 검사 예외 처리 
 ``` java
 } catch(TheCheckedException e) {
-       throw new AssertionError(); 
+       throw new AssertionError(); // 맥락이 맞지 않고, 발생할 수 없음. 
 }
 
 //or
 
 } catch(TheCheckedException e) {
-       e.printStackTrace();        
+       e.printStackTrace();       // 시스템 취약점 정보 노출, logging 사용 권장  
        System.exit(1);
 }
 ```
