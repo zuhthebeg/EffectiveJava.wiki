@@ -65,7 +65,14 @@ public Object pop() {
                 Comparable<? super K> k = (Comparable<? super K>) key;
             do {
                 parent = t;
-                cmp = k.compareTo(t.key);
+                cmp = k.compareTo(t.key);  // << ClassCastException 발생 
+                if (cmp < 0)
+                    t = t.left;
+                else if (cmp > 0)
+                    t = t.right;
+                else
+                    return t.setValue(value);
+            } while (t != null);
 ...
 
 Exception in thread "main" java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Integer
@@ -75,7 +82,7 @@ Exception in thread "main" java.lang.ClassCastException: java.lang.String cannot
 
 ```
 * 사용빈도가 낮지만, 연산 수행 도중에 발생하는 오류를 가로채는 복구코드를 작성하는 방법도 있다. 디스크 기반의 지속성(durable) 자료구조에 주로 사용된다.
-TreeMap객체의 임시 복사본상에서 필요한 연산을 수행하고, 연산이 끝난 다음에 임시 복사본의 내용으로 객체를 바꾸는 방법도 있다.
+> TreeMap객체의 임시 복사본상에서 필요한 연산을 수행하고, 연산이 끝난 다음에 임시 복사본의 내용으로 객체를 바꾸는 방법도 있다.
 
 ### 언제나 실패 원자성을 보장해야 하나?
 * 언제나 달성할 순 없다. 같은 객체를 여러 스레드가 적절한 동기화 없이 동시에 변경하면, 객체 상태의 일관성은 깨질 수 있다. ConcurrentModificationException이 발생한 뒤에는 객체 상태는 망가져 있으리라 보는 것이 좋다.
