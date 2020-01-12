@@ -27,8 +27,8 @@
 
 ### 자바에서의 에러 
 자바에서는 오류를 클래스로 관리하며 분류에 따라 크게 에러(Error)와 예외(Exception)로 나뉨  
-예외는 또다시 그냥 컴파일시 체크한다고 하여 Checked Exception과 Runtime Exception(Unchecked)로 나뉨  
-에러와 예외 모두 Serializable을 구현하는 Throwable을 상속 받음  
+예외는 다시 컴파일시 체크한다고 하여 Checked Exception과 Runtime Exception(Unchecked)로 나뉨  
+에러와 예외 모두 Throwable을 상속 받음  
 
 ![Throwable](https://t1.daumcdn.net/cfile/tistory/99B3684D5A7C5E0235)
 
