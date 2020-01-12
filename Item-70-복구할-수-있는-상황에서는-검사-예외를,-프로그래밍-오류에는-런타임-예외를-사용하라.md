@@ -3,9 +3,11 @@
 ![throwable](http://www.c-jump.com/bcc/c257c/Week05/const_images/throwable_hierarchy.png)
 
 ### throwable
-* 검사 예외
-* 런타임 예외
-* 에러
+* 검사 throwable 
+> checked Exception  
+* 비검사 throwable  
+> Runtime Exception  
+> Error
 
 ### 사용 기본 규칙
 * 호출자가 복구가 가능할 것이라고 판단시 > 검사 예외
