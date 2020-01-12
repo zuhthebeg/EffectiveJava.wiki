@@ -26,9 +26,9 @@
 
 
 ### 자바에서의 에러 
-자바에서는 오류를 클래스로 관리하며 분류에 따라 크게 에러(Error)와 예외(Exception)로 나뉨  
-예외는 다시 컴파일시 체크한다고 하여 Checked Exception과 Runtime Exception(Unchecked)로 나뉨  
-에러와 예외 모두 Throwable을 상속 받음  
+* 자바에서는 오류를 클래스로 관리하며 분류에 따라 크게 에러(Error)와 예외(Exception)로 나뉨    
+* 예외는 다시 컴파일시 체크한다고 하여 Checked Exception과 Runtime Exception(Unchecked)로 나뉨  
+* 에러와 예외 모두 Throwable을 상속 받음  
 
 ![Throwable](https://t1.daumcdn.net/cfile/tistory/99B3684D5A7C5E0235)
 
@@ -49,7 +49,8 @@
 런타임 예외는 일반적으로 시스템 장애나, 프로그램상의 오류에 사용하는 예외로 예외 처리를 강제하지 않음  
 catch나 throws를 선언하지 않아도 컴파일 에러 X  
 
-### 1. 예외 복구
+### 예외처리 방식
+1. 예외 복구
 ``` java
 int try = 5;
 while(try-- > 0) {
@@ -66,7 +67,7 @@ while(try-- > 0) {
 }
 throw new RetryFailedException(); // 재시도 횟수 넘으면 예외 던짐
 ```
-### 2. 예외 처리 회피
+2. 예외 처리 회피
 ``` java
 public void doit() throws Exception {
     // ..
@@ -82,7 +83,7 @@ public void doit() throws Exception {
     }
 }
 ```
-### 3. 예외 전환 
+3. 예외 전환 
 ``` java
 catch(SQLException e) {
    ...
