@@ -57,16 +57,13 @@
 * 상태 검사 메서드를 호출하고 상태 종속적 메서드를 호출하는 사이 시간에 상태가 변할 수 있기 때문에 
 ``` java
       
-     final List<Mountain> mountains = Arrays.stream(Mountain.values()).collect(Collectors.toList());
-     for(int i=0; i<6; i++) {
-         Optional<Mountain> m = getAsOptional(mountains, i);
-         m.ifPresent(Mountain::climb);
-     }
+     Arrays.stream(Mountain.values()).map(Code69_1::getAsOptional).forEach(t -> t.ifPresent(Mountain::climb));
+        System.out.println("i'm on top!!!!!!!!");
+    
 
-    // Optional 반환
-    public static <T> Optional<T> getAsOptional(List<T> list, int index) {
+    public static <T> Optional<T> getAsOptional(T obj) {
         try {
-            return Optional.of(list.get(index));
+            return Optional.of(obj);
         } catch (IndexOutOfBoundsException e) {
             return Optional.empty();
         }
