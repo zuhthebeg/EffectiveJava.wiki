@@ -84,7 +84,7 @@
    // if대신 try
    try {
       obj.someMethod();
-   } catch (NullPointException e) {
+   } catch (NullPointerException e) {
       return false;
    }
 ```
