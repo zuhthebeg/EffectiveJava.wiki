@@ -68,7 +68,7 @@ public void doit() throws Exception {
     }
 }
 ```
-3. 예외 전환 
+3. 예외 번역(전환)
 ``` java
 catch(SQLException e) {
    ...
