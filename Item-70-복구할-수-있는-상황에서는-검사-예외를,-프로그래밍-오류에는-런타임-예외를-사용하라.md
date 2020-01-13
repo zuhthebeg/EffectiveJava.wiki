@@ -15,7 +15,7 @@
 > 복구에 필요한 정보를 알려주는 메서드를 제공하는 것이 좋음 
 
 * 그외에 불확실한 경우 > 런타임 예외
-> unchecked error, uncheced exception (runtime exception)의 동작방식은 같다.   
+> unchecked error, unchecked exception (runtime exception)의 동작방식은 같다.   
 > catch로 처리할 필요가 없으며, 일반적으로 처리하지 않아도 된다.     
 > 대부분 전제조건 위배, 자원 부족, 불변식 깨짐 등 더이상 수행이 불가능 할때   
 >> 즉 프로그램이 런타임 예외나 에러를 던진다는 것은 복구가 불가능한 상황에 직면했다는 뜻으로, 더 진행해 봐야 득보다 실이 더 크다는 뜻이다.  
